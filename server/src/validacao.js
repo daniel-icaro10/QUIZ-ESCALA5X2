@@ -53,7 +53,7 @@ export function validarPayload(body = {}) {
     return { nome, total, em6x1, minimoPorDia: minimo || 0, nomes };
   });
 
-  const jornadaSemanal = inteiro(preferencias.jornadaSemanal ?? 44);
+  const jornadaSemanal = inteiro(preferencias.jornadaSemanal ?? 40);
   if (!(jornadaSemanal >= 20 && jornadaSemanal <= 44)) erros.push('Jornada semanal deve ficar entre 20h e 44h.');
   const estrategia = preferencias.estrategia === 'manter_quadro' ? 'manter_quadro' : 'manter_cobertura';
   const semanas = Math.min(12, Math.max(1, inteiro(preferencias.semanas) || 4));

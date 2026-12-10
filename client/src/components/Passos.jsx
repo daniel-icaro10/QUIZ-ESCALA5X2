@@ -10,7 +10,7 @@ export const respostasIniciais = {
   equipe: { setores: [novoSetor('Atendimento')] },
   preferencias: {
     jornadaAtual: 44,
-    jornadaSemanal: 44,
+    jornadaSemanal: 40,
     estrategia: 'manter_cobertura',
     regraDomingo: true,
     semanas: 4,
@@ -232,8 +232,7 @@ function PassoJornada({ respostas, atualizar }) {
 
       <p className="label">Jornada na nova escala 5x2</p>
       <div className="opcoes duas">
-        <Opcao ativo={p.jornadaSemanal === 44} onClick={() => set({ jornadaSemanal: 44 })} titulo="Manter 44h semanais" descricao="8h48 por dia, de segunda a sexta (exige acordo de compensação)" />
-        <Opcao ativo={p.jornadaSemanal === 40} onClick={() => set({ jornadaSemanal: 40 })} titulo="Reduzir para 40h semanais" descricao="8h por dia, sem compensação de horas" />
+        <Opcao ativo titulo="40h semanais" descricao="8h por dia, sem compensação de horas" />
       </div>
 
       <p className="label">O que é mais importante para você?</p>

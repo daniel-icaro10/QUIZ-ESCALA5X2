@@ -54,7 +54,7 @@ No front, `VITE_API_URL` aponta para a API se ela estiver em outro domínio.
 3. Dias e horário de funcionamento
 4. Dias de maior movimento (opcional)
 5. Equipe por setor: total, quantos em 6x1, mínimo por dia, nomes (opcional)
-6. Jornada (manter 44h ou 40h), estratégia (manter cobertura × manter quadro), regra do domingo e nº de semanas
+6. Jornada (40h semanais), estratégia (manter cobertura × manter quadro), regra do domingo e nº de semanas
 
 ## Como a escala é calculada (`server/src/escala.js`)
 
