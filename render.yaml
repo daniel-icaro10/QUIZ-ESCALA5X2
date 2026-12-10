@@ -1,0 +1,17 @@
+# Blueprint do Render: um único Web Service que serve a API e o quiz (React compilado).
+services:
+  - type: web
+    name: equipe-em-dia-quiz
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_TOKEN
+        generateValue: true   # o Render gera um token aleatório; veja em Environment

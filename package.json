@@ -1,0 +1,22 @@
+{
+  "name": "equipe-em-dia-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quiz para leads que gera automaticamente uma escala 5x2 a partir da equipe atual (6x1).",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
