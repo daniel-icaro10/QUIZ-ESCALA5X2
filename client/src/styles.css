@@ -153,3 +153,73 @@ table.escala { width: 100%; border-collapse: separate; border-spacing: 3px; font
   .setor-resultado:first-of-type { break-before: auto; }
   .cel, .escala tfoot td, .indicador { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Admin (/admin) */
+.admin { padding-top: 28px; padding-bottom: 60px; }
+.admin-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-topo .logo { color: inherit; text-decoration: none; }
+.admin-selo { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; background: var(--dark); color: #fff; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+.admin-carregando { padding: 40px 20px; color: var(--muted); }
+.btn-pequeno { padding: 9px 14px; font-size: .88rem; text-decoration: none; display: inline-block; }
+.admin-login { max-width: 440px; padding-top: 48px; padding-bottom: 60px; }
+.admin-login h2 { font-size: 1.5rem; margin-bottom: 6px; }
+.admin-entrar { width: 100%; margin-top: 22px; }
+
+.admin .indicadores { margin-bottom: 14px; }
+.admin-status-resumo { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.admin-status-resumo .chip { padding: 7px 14px; font-size: .85rem; }
+.admin-lista { padding: 22px; box-shadow: none; }
+.admin-filtros { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; }
+.admin-filtros .field > span { margin-top: 0; }
+.admin-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0 10px; }
+.admin-barra .dica { margin: 0; }
+.admin-barra-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-vazio { text-align: center; color: var(--muted); padding: 36px 0; }
+
+.admin-tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.admin-tabela th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); padding: 10px 12px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.admin-tabela td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-tabela td small { display: block; color: var(--muted); font-size: .8rem; }
+.admin-tabela tbody tr { cursor: pointer; transition: background .1s; }
+.admin-tabela tbody tr:hover, .admin-tabela tbody tr:focus { background: #f3f7ff; outline: none; }
+.admin-tabela a { color: var(--brand-dark); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.admin-setores tbody tr { cursor: default; }
+.admin-setores tbody tr:hover { background: none; }
+.admin-paginacao { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 18px; color: var(--muted); font-size: .9rem; }
+
+.status { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.status-novo { background: var(--brand-soft); color: var(--brand-dark); }
+.status-em_contato { background: var(--warn-soft); color: #b45309; }
+.status-convertido { background: var(--cta-soft); color: var(--cta-dark); }
+.status-perdido { background: #e9ecf2; color: #5b6478; }
+
+.admin-cabecalho { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 22px 0 18px; }
+.admin-cabecalho h1 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 4px; }
+.admin-cabecalho .sub { margin-bottom: 0; }
+.admin-detalhe { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.admin-detalhe .card, .admin > .card { padding: 22px; box-shadow: none; }
+.admin-detalhe h3 { font-size: 1rem; margin-bottom: 10px; }
+.admin-dados { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin-bottom: 14px; }
+.admin-dados dt { color: var(--muted); font-size: .88rem; }
+.admin-dados dd { font-weight: 600; word-break: break-word; }
+.admin-dados a { color: var(--brand-dark); }
+.admin-whatsapp { display: block; text-align: center; text-decoration: none; margin-top: 8px; }
+.admin-salvar { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.admin-salvar .dica { margin: 0; }
+.admin-secao { font-size: 1.2rem; margin: 30px 0 12px; }
+
+@media (max-width: 760px) {
+  .admin-filtros { grid-template-columns: 1fr 1fr; }
+  .admin-busca { grid-column: 1 / -1; }
+  .admin-detalhe { grid-template-columns: 1fr; }
+  .admin-dados { grid-template-columns: 1fr; gap: 0; }
+  .admin-dados dd { margin-bottom: 8px; }
+  .admin-cabecalho { flex-direction: column; }
+  /* Tabela vira cartões no celular */
+  .admin-tabela thead { display: none; }
+  .admin-tabela, .admin-tabela tbody, .admin-tabela tr, .admin-tabela td { display: block; width: 100%; }
+  .admin-tabela tr { border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; margin-bottom: 10px; }
+  .admin-tabela td { border: 0; padding: 4px 12px; display: flex; gap: 10px; }
+  .admin-tabela td::before { content: attr(data-rotulo); color: var(--muted); font-size: .75rem; text-transform: uppercase; min-width: 82px; padding-top: 2px; }
+  .admin-tabela td > strong + small { margin-left: 0; }
+}
