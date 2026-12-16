@@ -87,6 +87,25 @@ test('estatísticas: total, hoje, 7 dias e por status', () => {
   assert.equal(s.hoje, 1);
   assert.equal(s.ultimos7Dias, 1);
   assert.deepEqual(s.porStatus, { novo: 2, em_contato: 0, convertido: 0, perdido: 0 });
+  assert.equal(s.porDia.length, 30);
+  assert.equal(s.porDia.at(-1).n, 1); // o lead de hoje cai no último dia
+  assert.equal(s.porDia.reduce((t, d) => t + d.n, 0), 1);
+  assert.equal(s.semanaAnterior, 0);
+  assert.equal(s.taxaConversao, 0);
+});
+
+test('estatísticas: semana anterior e conversão', () => {
+  const repo = criarRepositorioLeads(novoBanco());
+  const diasAtras = (d) => new Date(Date.now() - d * 24 * 60 * 60 * 1000).toISOString();
+  repo.salvarLead({ ...exemplo('A'), criadoEm: diasAtras(9) });
+  repo.salvarLead({ ...exemplo('B'), criadoEm: diasAtras(10) });
+  const { id } = repo.salvarLead({ ...exemplo('C'), criadoEm: diasAtras(1) });
+  repo.atualizarLead(id, { status: 'convertido' });
+  const s = repo.estatisticas();
+  assert.equal(s.ultimos7Dias, 1);
+  assert.equal(s.semanaAnterior, 2);
+  assert.equal(s.taxaConversao, 1 / 3);
+  assert.equal(s.taxaConversaoDecididos, 1);
 });
 
 test('migração: importa o leads.json antigo uma vez e renomeia o arquivo', () => {

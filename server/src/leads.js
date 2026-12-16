@@ -17,9 +17,11 @@ const json = (texto) => {
   }
 };
 
-/** Linha do banco → lead para o admin. */
+/** Linha do banco → lead para a lista do admin (com o tamanho da equipe, sem as respostas completas). */
 function deLinha(l) {
+  const { atual = null, quadro = null, contratacoes = null } = json(l.resumo);
   return {
+    equipe: { atual, quadro, contratacoes },
     id: l.id,
     criadoEm: l.criado_em,
     nome: l.nome,
@@ -147,11 +149,38 @@ export function criarRepositorioLeads(db) {
       for (const { status, n } of db.prepare('SELECT status, COUNT(*) AS n FROM leads GROUP BY status').all()) {
         porStatus[status] = n;
       }
+      const seteDias = new Date(hoje.getTime() - 6 * DIA_MS);
+      const quatorzeDias = new Date(hoje.getTime() - 13 * DIA_MS);
+      const ultimos7Dias = contar.get(seteDias.toISOString()).n;
+
+      // Leads por dia nos últimos 30 dias (dia no horário de Brasília), com os dias sem lead em zero.
+      const inicio30 = new Date(hoje.getTime() - 29 * DIA_MS);
+      const contagem = Object.fromEntries(
+        db
+          .prepare(
+            `SELECT substr(datetime(criado_em, '-3 hours'), 1, 10) AS dia, COUNT(*) AS n
+             FROM leads WHERE criado_em >= ? GROUP BY dia`
+          )
+          .all(inicio30.toISOString())
+          .map((r) => [r.dia, r.n])
+      );
+      const porDia = Array.from({ length: 30 }, (_, i) => {
+        // inicio30 é meia-noite de Brasília (03:00 UTC); voltando 3h cai na data certa em UTC.
+        const ymd = new Date(inicio30.getTime() + i * DIA_MS - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        return { dia: ymd, n: contagem[ymd] || 0 };
+      });
+
+      const total = db.prepare('SELECT COUNT(*) AS n FROM leads').get().n;
+      const decididos = porStatus.convertido + porStatus.perdido;
       return {
-        total: db.prepare('SELECT COUNT(*) AS n FROM leads').get().n,
+        total,
         hoje: contar.get(hoje.toISOString()).n,
-        ultimos7Dias: contar.get(new Date(hoje.getTime() - 6 * DIA_MS).toISOString()).n,
+        ultimos7Dias,
+        semanaAnterior: contar.get(quatorzeDias.toISOString()).n - ultimos7Dias,
+        taxaConversao: total ? porStatus.convertido / total : 0,
+        taxaConversaoDecididos: decididos ? porStatus.convertido / decididos : 0,
         porStatus,
+        porDia,
       };
     },
   };
