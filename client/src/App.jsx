@@ -99,7 +99,7 @@ export default function App() {
               </div>
             </form>
           </div>
-          <p className="privacy">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+          <p className="privacy">Seus dados estão seguros. Não enviamos spam.</p>
         </main>
       )}
     </>

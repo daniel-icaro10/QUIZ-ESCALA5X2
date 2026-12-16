@@ -67,10 +67,9 @@ function SeletorDias({ selecionados, permitidos = [0, 1, 2, 3, 4, 5, 6], onChang
   );
 }
 
-function Opcao({ ativo, onClick, titulo, descricao, icone }) {
+function Opcao({ ativo, onClick, titulo, descricao }) {
   return (
     <button type="button" className={`opcao ${ativo ? 'ativo' : ''}`} onClick={onClick} aria-pressed={ativo}>
-      {icone && <span className="opcao-icone">{icone}</span>}
       <span>
         <strong>{titulo}</strong>
         {descricao && <small>{descricao}</small>}
@@ -237,8 +236,8 @@ function PassoJornada({ respostas, atualizar }) {
 
       <p className="label">O que é mais importante para você?</p>
       <div className="opcoes duas">
-        <Opcao ativo={p.estrategia === 'manter_cobertura'} onClick={() => set({ estrategia: 'manter_cobertura' })} icone="🛡️" titulo="Manter a loja coberta" descricao="Calculamos quantas contratações são necessárias para manter o mesmo número de pessoas por dia" />
-        <Opcao ativo={p.estrategia === 'manter_quadro'} onClick={() => set({ estrategia: 'manter_quadro' })} icone="💰" titulo="Manter o quadro atual" descricao="Sem contratar: distribuímos as folgas com a equipe que você já tem" />
+        <Opcao ativo={p.estrategia === 'manter_cobertura'} onClick={() => set({ estrategia: 'manter_cobertura' })} titulo="Manter a loja coberta" descricao="Calculamos quantas contratações são necessárias para manter o mesmo número de pessoas por dia" />
+        <Opcao ativo={p.estrategia === 'manter_quadro'} onClick={() => set({ estrategia: 'manter_quadro' })} titulo="Manter o quadro atual" descricao="Sem contratar: distribuímos as folgas com a equipe que você já tem" />
       </div>
 
       <label className="toggle">
