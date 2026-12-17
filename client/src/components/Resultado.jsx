@@ -3,6 +3,7 @@ import { DIAS, DIAS_LONGOS, ROTULOS } from '../utils/dias.js';
 import { escalaParaCsv, baixarArquivo } from '../utils/csv.js';
 
 const CURTOS = { T: 'T', F: 'F', X: '–' };
+const WHATSAPP = '5562999616645';
 
 export default function Resultado({ dados, onRecomecar }) {
   const { escala, empresa, lead } = dados;
@@ -147,6 +148,16 @@ export default function Resultado({ dados, onRecomecar }) {
           Nossa equipe pode revisar com você a convenção coletiva do seu sindicato, o acordo de compensação e a
           comunicação com os colaboradores.
         </p>
+        <a
+          className="btn btn-whatsapp"
+          href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+            `Olá! Sou ${lead.nome}, da ${empresa.nome}. Montei a escala 5x2 no site e quero ajuda para implantar.`,
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Falar no WhatsApp
+        </a>
       </section>
       <p className="aviso-final">
         Esta escala é uma sugestão automática. Confirme as regras com o seu contador ou departamento pessoal.
